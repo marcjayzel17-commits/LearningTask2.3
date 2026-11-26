@@ -1,1 +1,199 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learning Task 6.1 - SVG Text Art</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 20px;
+    background: #f6e9e9;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    color: #a94462;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    padding: 10px;
+    border-radius: 15px;
+}
+
+svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Learning Task 6.1</h1>
+<p>SVG Text Art - Let Kindness Grow</p>
+
+<div class="container">
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="780"
+     viewBox="0 0 900 780">
+
+<defs>
+
+    <linearGradient id="heartColor" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ff9a9e"/>
+        <stop offset="100%" stop-color="#c94f70"/>
+    </linearGradient>
+
+    <path id="heart"
+    d="M450 620
+       C390 566 210 438 210 292
+       C210 190 330 145 450 270
+       C570 145 690 190 690 292
+       C690 438 510 566 450 620 Z"/>
+
+    <path id="topText"
+    d="M255 315 C285 190 390 205 450 282
+       C510 205 615 190 645 315"/>
+
+    <path id="bottomText"
+    d="M285 420 C340 505 410 555 450 585
+       C490 555 560 505 615 420"/>
+
+</defs>
+
+<!-- Background -->
+<rect width="900" height="780" fill="#fff5f1"/>
+
+<!-- Decorative circles -->
+<g fill="#e9b3bd">
+    <circle cx="120" cy="150" r="6"/>
+    <circle cx="760" cy="160" r="6"/>
+    <circle cx="150" cy="570" r="5"/>
+    <circle cx="750" cy="570" r="5"/>
+    <circle cx="220" cy="680" r="4"/>
+    <circle cx="680" cy="680" r="4"/>
+</g>
+
+<!-- Heading -->
+<text x="450" y="90"
+      text-anchor="middle"
+      font-size="22"
+      letter-spacing="5"
+      fill="#a94462">
+    A LITTLE REMINDER
+</text>
+
+<!-- Heart shape -->
+<use href="#heart"
+     fill="url(#heartColor)"
+     stroke="#a94462"
+     stroke-width="7"/>
+
+<!-- Text following the heart paths -->
+<text font-size="27"
+      font-family="Georgia"
+      font-weight="bold"
+      fill="white"
+      letter-spacing="2">
+
+    <textPath href="#topText"
+              startOffset="50%"
+              text-anchor="middle">
+        LET KINDNESS GROW
+    </textPath>
+
+</text>
+
+<text font-size="22"
+      font-family="Georgia"
+      fill="white"
+      letter-spacing="2">
+
+    <textPath href="#bottomText"
+              startOffset="50%"
+              text-anchor="middle">
+        WHEREVER YOU GO
+    </textPath>
+
+</text>
+
+<!-- Plant symbol in the center -->
+<g transform="translate(450 390)">
+
+    <!-- Stem -->
+    <path d="M0 65 C-5 20 2 -15 0 -45"
+          stroke="#fff4df"
+          stroke-width="8"
+          fill="none"
+          stroke-linecap="round"/>
+
+    <!-- Left leaf -->
+    <path d="M0 18 C-58 -5 -75 -45 -42 -53
+             C-12 -55 3 -8 0 18 Z"
+          fill="#69a878"
+          stroke="white"
+          stroke-width="3"/>
+
+    <!-- Right leaf -->
+    <path d="M0 0 C55 -34 77 -25 67 2
+             C55 30 15 28 0 0 Z"
+          fill="#438a68"
+          stroke="white"
+          stroke-width="3"/>
+
+    <!-- Flower -->
+    <path d="M0 -42 C-34 -67 -22 -99 0 -91
+             C25 -83 25 -56 0 -42 Z"
+          fill="#ffd166"
+          stroke="white"
+          stroke-width="3"/>
+
+</g>
+
+<!-- Decorative curved lines -->
+<g stroke="#ffe6d8"
+   stroke-width="4"
+   fill="none">
+
+    <path d="M270 370 C230 345 245 305 285 300"/>
+    <path d="M630 370 C670 345 655 305 615 300"/>
+
+</g>
+
+<!-- Footer quotation -->
+<text x="450" y="700"
+      text-anchor="middle"
+      font-size="25"
+      font-family="Georgia"
+      font-style="italic"
+      fill="#a94462">
+
+    Small acts of kindness make a big difference.
+
+</text>
+
+<text x="450" y="742"
+      text-anchor="middle"
+      font-size="14"
+      letter-spacing="3"
+      fill="#a94462">
+
+    CHOOSE KINDNESS • SHARE LOVE
+
+</text>
+
+</svg>
+</div>
+
+</body>
+</html>
+
