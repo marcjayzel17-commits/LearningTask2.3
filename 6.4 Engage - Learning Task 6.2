@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Task 6.2 - SVG Animation</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #eaf4ff;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        h1 {
+            color: #5367a5;
+        }
+
+        p {
+            color: #666;
+        }
+
+        svg {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px #0002;
+            max-width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Learning Task 6.2</h1>
+    <p>SVG Animated Icon - Growing Flower 🌸</p>
+
+    <svg width="300" height="300" viewBox="0 0 300 300"
+         xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Background -->
+        <circle cx="150" cy="150" r="140" fill="#e1f5fe"/>
+
+        <!-- Sun -->
+        <circle cx="235" cy="55" r="20" fill="#ffdb70">
+            <animate attributeName="r"
+                     values="18;22;18"
+                     dur="2s"
+                     repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Sun rays -->
+        <g stroke="#ffca4b" stroke-width="3">
+            <line x1="235" y1="25" x2="235" y2="15"/>
+            <line x1="235" y1="85" x2="235" y2="95"/>
+            <line x1="205" y1="55" x2="195" y2="55"/>
+            <line x1="265" y1="55" x2="275" y2="55"/>
+        </g>
+
+        <!-- Flower movement -->
+        <g>
+            <animateTransform
+                attributeName="transform"
+                type="rotate"
+                values="-5 150 250;5 150 250;-5 150 250"
+                dur="3s"
+                repeatCount="indefinite"/>
+
+            <!-- Stem -->
+            <path d="M150 250 Q140 190 150 130"
+                  stroke="#388e5b"
+                  stroke-width="9"
+                  fill="none"
+                  stroke-linecap="round"/>
+
+            <!-- Left leaf -->
+            <path d="M147 210 Q95 170 105 195 Q120 225 147 210"
+                  fill="#66bb6a"
+                  stroke="#388e5b"
+                  stroke-width="2"/>
+
+            <!-- Right leaf -->
+            <path d="M150 185 Q200 145 205 175 Q195 205 150 185"
+                  fill="#81c784"
+                  stroke="#388e5b"
+                  stroke-width="2"/>
+
+            <!-- Flower petals -->
+            <g transform="translate(150 115)"
+               fill="#f48fb1"
+               stroke="#ec6093"
+               stroke-width="2">
+
+                <ellipse cx="0" cy="-30" rx="17" ry="27"/>
+                <ellipse cx="0" cy="-30" rx="17" ry="27"
+                         transform="rotate(45)"/>
+                <ellipse cx="0" cy="-30" rx="17" ry="27"
+                         transform="rotate(90)"/>
+                <ellipse cx="0" cy="-30" rx="17" ry="27"
+                         transform="rotate(135)"/>
+                <ellipse cx="0" cy="-30" rx="17" ry="27"
+                         transform="rotate(180)"/>
+                <ellipse cx="0" cy="-30" rx="17" ry="27"
+                         transform="rotate(225)"/>
+                <ellipse cx="0" cy="-30" rx="17" ry="27"
+                         transform="rotate(270)"/>
+                <ellipse cx="0" cy="-30" rx="17" ry="27"
+                         transform="rotate(315)"/>
+
+                <!-- Petal animation -->
+                <animateTransform
+                    attributeName="transform"
+                    type="rotate"
+                    values="0;5;0;-5;0"
+                    dur="3s"
+                    repeatCount="indefinite"/>
+            </g>
+
+            <!-- Flower center -->
+            <circle cx="150" cy="115" r="20" fill="#ffca28">
+                <animate attributeName="r"
+                         values="18;22;18"
+                         dur="1.5s"
+                         repeatCount="indefinite"/>
+            </circle>
+        </g>
+
+        <!-- Butterfly animation -->
+        <g>
+            <animateTransform
+                attributeName="transform"
+                type="translate"
+                values="0 0;10 -10;0 0;-10 10;0 0"
+                dur="3s"
+                repeatCount="indefinite"/>
+
+            <g transform="translate(65 105)">
+
+                <!-- Left wing -->
+                <ellipse cx="-12" cy="0"
+                         rx="12" ry="20"
+                         fill="#9575cd">
+                    <animate attributeName="rx"
+                             values="12;5;12"
+                             dur="0.5s"
+                             repeatCount="indefinite"/>
+                </ellipse>
+
+                <!-- Right wing -->
+                <ellipse cx="12" cy="0"
+                         rx="12" ry="20"
+                         fill="#f06292">
+                    <animate attributeName="rx"
+                             values="12;5;12"
+                             dur="0.5s"
+                             repeatCount="indefinite"/>
+                </ellipse>
+
+                <!-- Butterfly body -->
+                <ellipse cx="0" cy="0"
+                         rx="3" ry="14"
+                         fill="#5e4b8b"/>
+
+                <!-- Antennas -->
+                <path d="M-2 -12 Q-12 -25 -15 -20
+                         M2 -12 Q12 -25 15 -20"
+                      stroke="#5e4b8b"
+                      stroke-width="2"
+                      fill="none"/>
+            </g>
+        </g>
+
+        <!-- Ground -->
+        <path d="M30 255 Q150 240 270 255"
+              stroke="#75b977"
+              stroke-width="5"
+              fill="none"/>
+
+        <!-- Sparkles -->
+        <g fill="#ffca28">
+            <path d="M80 45 L85 57 L97 62 L85 67 L80 79 L75 67 L63 62 L75 57 Z">
+                <animate attributeName="opacity"
+                         values="0.2;1;0.2"
+                         dur="2s"
+                         repeatCount="indefinite"/>
+            </path>
+
+            <path d="M215 180 L219 190 L229 194 L219 198 L215 208 L211 198 L201 194 L211 190 Z">
+                <animate attributeName="opacity"
+                         values="1;0.2;1"
+                         dur="1.5s"
+                         repeatCount="indefinite"/>
+            </path>
+        </g>
+
+    </svg>
+
+    <h3 style="color:#5367a5;">
+        Keep Growing, Keep Blooming! 🌸
+    </h3>
+
+</body>
+</html>
